@@ -1244,8 +1244,19 @@
       "x-regulation": "32023R1542",
       "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
       "x-provision": "Annex XIII 4(d)",
-      "x-citationNote": "It covers data resulting from use, including the number of charging and discharging cycles. Per-battery data, accessible only to persons with a legitimate interest.",
+      "x-citationNote": "It covers data resulting from use, including the number of charging and discharging cycles; full equivalent cycles are a normalised form of that count (the plain count is numberOfDischargingCycles). Separately, Art. 14(1) with Annex VII Part B point 5 requires this value in the battery management system of stationary battery energy storage systems and LMT batteries. Per-battery data, accessible only to persons with a legitimate interest.",
       "x-iri": "https://tracepass.eu/voc/dpp/numberOfFullEquivalentChargingCycles"
+    },
+    "numberOfDischargingCycles": {
+      "type": "number",
+      "title": "Number of Charging and Discharging Cycles",
+      "description": "Number of charging and discharging cycles the battery has completed, as a plain count (not normalised to full equivalent cycles).",
+      "x-unit": "cycles",
+      "x-regulation": "32023R1542",
+      "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
+      "x-provision": "Annex XIII 4(d)",
+      "x-citationNote": "It covers data resulting from use, including the number of charging and discharging cycles: a plain count, which the Commission's semantic package carries as numberOfDischargingCycles. Owed once the battery is in use. Per-battery data, accessible only to persons with a legitimate interest.",
+      "x-iri": "https://tracepass.eu/voc/dpp/numberOfDischargingCycles"
     },
     "capacityThroughput": {
       "type": "number",
@@ -1255,8 +1266,8 @@
       "x-unitIri": "http://qudt.org/vocab/unit/A-HR",
       "x-regulation": "32023R1542",
       "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
-      "x-provision": "Annex XIII 4(b) with Annex VII Part B(3)",
-      "x-citationNote": "An Annex VII Part B expected-lifetime parameter, carried into the passport by Annex XIII point 4(b) and accessible only to persons with a legitimate interest. Art. 14(1) and Annex VII Part B limit it to stationary battery energy storage systems and LMT batteries. The Commission's data-point guidance (DG GROW, 2nd edition, 15 Aug 2026) lists only the Annex VII Part A items under point 4(b), so this field is optional and never blocks publishing until the Commission lists it.",
+      "x-provision": "Art. 14(1) with Annex VII Part B(3)",
+      "x-citationNote": "Annex VII Part B lists the capacity throughput among the parameters for determining the expected lifetime, which Art. 14(1) requires in the battery management system of stationary battery energy storage systems and LMT batteries. It is not passport content: Annex XIII 4(b) carries the state of health (Annex VII Part A) into the passport, not the expected-lifetime parameters, and the Commission's data-point guidance lists only Part A items under 4(b). Recorded here as voluntary data, accessible only to persons with a legitimate interest.",
       "x-iri": "https://tracepass.eu/voc/dpp/capacityThroughput"
     },
     "energyThroughput": {
@@ -1267,8 +1278,8 @@
       "x-unitIri": "http://qudt.org/vocab/unit/KiloW-HR",
       "x-regulation": "32023R1542",
       "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
-      "x-provision": "Annex XIII 4(b) with Annex VII Part B(2)",
-      "x-citationNote": "An Annex VII Part B expected-lifetime parameter, carried into the passport by Annex XIII point 4(b) and accessible only to persons with a legitimate interest. Art. 14(1) and Annex VII Part B limit it to stationary battery energy storage systems and LMT batteries. The Commission's data-point guidance (DG GROW, 2nd edition, 15 Aug 2026) lists only the Annex VII Part A items under point 4(b), so this field is optional and never blocks publishing until the Commission lists it.",
+      "x-provision": "Art. 14(1) with Annex VII Part B(2)",
+      "x-citationNote": "Annex VII Part B lists the energy throughput among the parameters for determining the expected lifetime, which Art. 14(1) requires in the battery management system of stationary battery energy storage systems and LMT batteries. It is not passport content: Annex XIII 4(b) carries the state of health (Annex VII Part A) into the passport, not the expected-lifetime parameters, and the Commission's data-point guidance lists only Part A items under 4(b). Recorded here as voluntary data, accessible only to persons with a legitimate interest.",
       "x-iri": "https://tracepass.eu/voc/dpp/energyThroughput"
     },
     "numberOfChargingEvents": {
@@ -1287,8 +1298,8 @@
       "description": "Date when the battery was first put into service",
       "x-regulation": "32023R1542",
       "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
-      "x-provision": "Annex XIII 4(b) with Annex VII Part B(1)",
-      "x-citationNote": "The date of putting into service is Annex VII Part B data 'where appropriate', for stationary storage and LMT batteries. The Commission's data-point guidance (DG GROW, 2nd edition, 15 Aug 2026) lists only the Annex VII Part A items under point 4(b), so this field is optional and never blocks publishing until the Commission lists it.",
+      "x-provision": "Art. 14(1) with Annex VII Part B(1)",
+      "x-citationNote": "Annex VII Part B lists the date of putting into service among the parameters for determining the expected lifetime, which Art. 14(1) requires in the battery management system of stationary battery energy storage systems and LMT batteries. It is not passport content: Annex XIII 4(b) carries the state of health (Annex VII Part A) into the passport, not the expected-lifetime parameters, and the Commission's data-point guidance lists only Part A items under 4(b). Recorded here as voluntary data, accessible only to persons with a legitimate interest.",
       "x-iri": "https://tracepass.eu/voc/dpp/dateOfServiceEntry"
     },
     "negativeEvents": {
@@ -1339,10 +1350,66 @@
       "x-citationNote": "It covers periodically recorded operating information including the state of charge. Per-battery data restricted to persons with a legitimate interest.",
       "x-iri": "https://tracepass.eu/voc/dpp/currentStateOfCharge"
     },
+    "stateOfChargeHistogram": {
+      "type": "array",
+      "title": "State of Charge History (Histogram)",
+      "description": "Periodically recorded state of charge: the time the battery has spent in each state-of-charge band, as a histogram (band limits in %, time in hours).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lowerBound": {
+            "type": "number",
+            "description": "Lower limit of the band, in %"
+          },
+          "upperBound": {
+            "type": "number",
+            "description": "Upper limit of the band, in %"
+          },
+          "binValue": {
+            "type": "number",
+            "description": "Time spent in the band, in hours"
+          }
+        },
+        "required": [
+          "lowerBound",
+          "upperBound",
+          "binValue"
+        ],
+        "additionalProperties": false
+      },
+      "x-regulation": "32023R1542",
+      "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
+      "x-provision": "Annex XIII 4(d)",
+      "x-citationNote": "It covers periodically recorded information on the state of charge. The histogram is the Commission's representation of that point (data-points guidance DP 71; semantic package stateOfChargeHistogram), not a form the Regulation prescribes. Owed once the battery is in use. Per-battery data, accessible only to persons with a legitimate interest.",
+      "x-iri": "https://tracepass.eu/voc/dpp/stateOfChargeHistogram"
+    },
     "temperatureConditionsHistorical": {
-      "type": "object",
+      "type": "array",
       "title": "Temperature Conditions Historical",
-      "description": "Historical record of temperature conditions the battery has been exposed to",
+      "description": "Periodically recorded operating temperature: the time the battery has spent in each temperature band, as a histogram (band limits in °C, time in hours).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lowerBound": {
+            "type": "number",
+            "description": "Lower limit of the band, in °C"
+          },
+          "upperBound": {
+            "type": "number",
+            "description": "Upper limit of the band, in °C"
+          },
+          "binValue": {
+            "type": "number",
+            "description": "Time spent in the band, in hours"
+          }
+        },
+        "required": [
+          "lowerBound",
+          "upperBound",
+          "binValue"
+        ],
+        "additionalProperties": false
+      },
       "x-regulation": "32023R1542",
       "x-regulationIri": "http://publications.europa.eu/resource/celex/32023R1542",
       "x-provision": "Annex XIII 4(d)",

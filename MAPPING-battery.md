@@ -1,6 +1,6 @@
 # Battery DPP — field-to-vocabulary mapping
 
-Every field in the Battery Digital Product Passport, mapped to an existing semantic-web term where one exists, or a `tracepass:` term where none does. **0 reuse an existing IRI, 136 are coined**, 6 are carried by the UNTP envelope rather than by `characteristics`, and 0 are skipped as product specifications rather than semantic properties.
+Every field in the Battery Digital Product Passport, mapped to an existing semantic-web term where one exists, or a `tracepass:` term where none does. **0 reuse an existing IRI, 138 are coined**, 6 are carried by the UNTP envelope rather than by `characteristics`, and 0 are skipped as product specifications rather than semantic properties.
 
 The coined terms are not invention for its own sake: each names the EU instrument or standard that defines the concept, and where the field carries a unit that unit reuses a QUDT IRI even when the *quantity kind* has no QUDT term.
 
@@ -122,12 +122,14 @@ The coined terms are not invention for its own sake: each names the EU instrumen
 | `evolutionOfSelfDischargeRate` | CELEX `32023R1542` | Annex XIII 4(b) |
 | `selfDischargingRecordedTime` | CELEX `32023R1542` | Annex XIII 4(b) |
 | `numberOfFullEquivalentChargingCycles` | CELEX `32023R1542` | Annex XIII 4(d) |
-| `capacityThroughput` | CELEX `32023R1542` | Annex XIII 4(b) with Annex VII Part B(3) |
-| `energyThroughput` | CELEX `32023R1542` | Annex XIII 4(b) with Annex VII Part B(2) |
+| `numberOfDischargingCycles` | CELEX `32023R1542` | Annex XIII 4(d) |
+| `capacityThroughput` | CELEX `32023R1542` | Art. 14(1) with Annex VII Part B(3) |
+| `energyThroughput` | CELEX `32023R1542` | Art. 14(1) with Annex VII Part B(2) |
 | `numberOfChargingEvents` | CELEX `32023R1542` | Annex XIII 4(d) |
-| `dateOfServiceEntry` | CELEX `32023R1542` | Annex XIII 4(b) with Annex VII Part B(1) |
+| `dateOfServiceEntry` | CELEX `32023R1542` | Art. 14(1) with Annex VII Part B(1) |
 | `negativeEvents` | CELEX `32023R1542` | Annex XIII 4(d) |
 | `currentStateOfCharge` | CELEX `32023R1542` | Annex XIII 4(d) |
+| `stateOfChargeHistogram` | CELEX `32023R1542` | Annex XIII 4(d) |
 | `temperatureConditionsHistorical` | CELEX `32023R1542` | Annex XIII 4(d) |
 | `batteryModelIdentifier` | CELEX `32023R1542` | Annex XIII 1(a) with Annex VI Part A(2) |
 | `ceMarkingStatus` | CELEX `32023R1542` | Art. 20(1) |

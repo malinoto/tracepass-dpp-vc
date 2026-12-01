@@ -485,6 +485,10 @@
         "@id": "https://tracepass.eu/voc/dpp/numberOfFullEquivalentChargingCycles",
         "@type": "xsd:decimal"
       },
+      "numberOfDischargingCycles": {
+        "@id": "https://tracepass.eu/voc/dpp/numberOfDischargingCycles",
+        "@type": "xsd:decimal"
+      },
       "capacityThroughput": {
         "@id": "https://tracepass.eu/voc/dpp/capacityThroughput",
         "@type": "xsd:decimal"
@@ -523,8 +527,41 @@
         "@id": "https://tracepass.eu/voc/dpp/currentStateOfCharge",
         "@type": "xsd:decimal"
       },
+      "stateOfChargeHistogram": {
+        "@id": "https://tracepass.eu/voc/dpp/stateOfChargeHistogram",
+        "@container": "@set",
+        "@context": {
+          "lowerBound": {
+            "@id": "https://tracepass.eu/voc/dpp/lowerBound",
+            "@type": "xsd:decimal"
+          },
+          "upperBound": {
+            "@id": "https://tracepass.eu/voc/dpp/upperBound",
+            "@type": "xsd:decimal"
+          },
+          "binValue": {
+            "@id": "https://tracepass.eu/voc/dpp/binValue",
+            "@type": "xsd:decimal"
+          }
+        }
+      },
       "temperatureConditionsHistorical": {
-        "@id": "https://tracepass.eu/voc/dpp/temperatureConditionsHistorical"
+        "@id": "https://tracepass.eu/voc/dpp/temperatureConditionsHistorical",
+        "@container": "@set",
+        "@context": {
+          "lowerBound": {
+            "@id": "https://tracepass.eu/voc/dpp/lowerBound",
+            "@type": "xsd:decimal"
+          },
+          "upperBound": {
+            "@id": "https://tracepass.eu/voc/dpp/upperBound",
+            "@type": "xsd:decimal"
+          },
+          "binValue": {
+            "@id": "https://tracepass.eu/voc/dpp/binValue",
+            "@type": "xsd:decimal"
+          }
+        }
       },
       "batteryModelIdentifier": {
         "@id": "https://tracepass.eu/voc/dpp/batteryModelIdentifier",
